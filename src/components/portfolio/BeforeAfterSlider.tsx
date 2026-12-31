@@ -33,8 +33,11 @@ export function BeforeAfterSlider({ items }: BeforeAfterSliderProps) {
   }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Allow left mouse or any touch/pen pointer
+    // Allow left mouse or any touch/pen pointer and block accidental page text selection
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    e.preventDefault();
+    window.getSelection()?.removeAllRanges();
+    document.body.style.userSelect = "none";
     e.currentTarget.setPointerCapture(e.pointerId);
     setDragging(true);
     updatePositionFromClientX(e.clientX);
@@ -43,10 +46,12 @@ export function BeforeAfterSlider({ items }: BeforeAfterSliderProps) {
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragging && e.pointerType === "mouse") return;
     if (!e.currentTarget.hasPointerCapture(e.pointerId) && !dragging) return;
+    e.preventDefault();
     updatePositionFromClientX(e.clientX);
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    document.body.style.userSelect = "";
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }

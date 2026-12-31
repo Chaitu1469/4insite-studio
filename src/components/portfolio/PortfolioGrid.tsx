@@ -27,7 +27,14 @@ const ASYMMETRIC_CLASSES = [
   "lg:col-span-4 lg:mt-14",
 ];
 
-const ASPECT_CLASSES: Record<ProjectCaseStudy["gridSpan"], string> = {
+const DESKTOP_ASPECT_CLASSES: Record<ProjectCaseStudy["gridSpan"], string> = {
+  wide: "md:aspect-[16/10]",
+  portrait: "md:aspect-[3/4]",
+  tall: "md:aspect-[4/5]",
+  standard: "md:aspect-[4/3]",
+};
+
+const ALL_ASPECT_CLASSES: Record<ProjectCaseStudy["gridSpan"], string> = {
   wide: "aspect-[4/3] md:aspect-[16/10]",
   portrait: "aspect-[4/5] md:aspect-[3/4]",
   tall: "aspect-[4/5]",
@@ -132,26 +139,18 @@ export function PortfolioGrid({
                     className={cn(
                       "relative w-full overflow-hidden",
                       mobileCarousel
-                        ? "aspect-[4/5] md:aspect-auto"
-                        : "",
-                      !mobileCarousel && ASPECT_CLASSES[project.gridSpan]
+                        ? cn("aspect-[4/5]", DESKTOP_ASPECT_CLASSES[project.gridSpan])
+                        : ALL_ASPECT_CLASSES[project.gridSpan]
                     )}
                   >
-                    <div
-                      className={cn(
-                        mobileCarousel ? "absolute inset-0 md:relative md:w-full" : "contents",
-                        mobileCarousel && ASPECT_CLASSES[project.gridSpan]
-                      )}
-                    >
-                      <Image
-                        src={project.heroImage}
-                        alt={project.heroAlt}
-                        fill
-                        loading="lazy"
-                        sizes="(max-width: 768px) 84vw, (max-width: 1200px) 50vw, 60vw"
-                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
-                      />
-                    </div>
+                    <Image
+                      src={project.heroImage}
+                      alt={project.heroAlt}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 84vw, (max-width: 1200px) 50vw, 60vw"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+                    />
                   </div>
                 </Link>
 
