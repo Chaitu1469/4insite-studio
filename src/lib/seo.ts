@@ -11,7 +11,7 @@ export function getLocalBusinessJsonLd() {
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.url,
     telephone: SITE_CONFIG.phonePrimary,
-    image: `${SITE_CONFIG.url}/images/hero-3bhk-living-vijayawada.jpg`,
+    image: `${SITE_CONFIG.url}/images/hero-3bhk-living-vijayawada.webp`,
     priceRange: "₹₹ – ₹₹₹",
     address: {
       "@type": "PostalAddress",

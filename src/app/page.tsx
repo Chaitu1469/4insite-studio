@@ -148,7 +148,7 @@ export default async function HomePage() {
             <div className="overflow-hidden border border-hairline bg-stone">
               <div className="relative aspect-[4/3] w-full">
                 <Image
-                  src="/images/material-board-residential-travertine-teak.jpg"
+                  src="/images/material-board-residential-travertine-teak.webp"
                   alt="Curated architectural material palette flat-lay showing travertine stone, smoked teak veneer, alabaster limewash, brushed brass, bouclé, sage linen, and fluted glass"
                   fill
                   loading="lazy"
@@ -219,7 +219,7 @@ export default async function HomePage() {
             </a>
           </div>
 
-          <div className="no-scrollbar -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
+          <div className="no-scrollbar -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 lg:gap-8">
             {reviews.map((review) => (
               <blockquote
                 key={review.id}

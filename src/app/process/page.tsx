@@ -99,7 +99,7 @@ export default function ProcessPage() {
           <div className="mt-7 overflow-hidden border border-hairline bg-stone sm:mt-8">
             <div className="relative aspect-[4/3] w-full">
               <Image
-                src="/images/material-board-hospitality-terracotta-cane.jpg"
+                src="/images/material-board-hospitality-terracotta-cane.webp"
                 alt="Curated architectural finish samples showing terracotta, terrazzo, rattan cane, and bronze hardware"
                 fill
                 loading="lazy"

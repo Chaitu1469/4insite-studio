@@ -68,8 +68,8 @@ export interface ProjectCaseStudy {
   metrics: { label: string; value: string }[];
   gallery: GalleryImage[];
   comparePair?: ComparePair;
-  materialBoardImage: string;
-  materialBoardAlt: string;
+  materialBoardImage?: string;
+  materialBoardAlt?: string;
   materialSwatches: MaterialSwatch[];
   floorPlanTitle: string;
   floorPlanSubtitle: string;

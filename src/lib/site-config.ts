@@ -42,42 +42,52 @@ export const SITE_CONFIG = {
     {
       label: "3BHK Living",
       href: "/projects/3bhk-minimalist-apartment-interior-bhavanipuram",
-      image: "/images/3bhk-minimalist-living-dining-bhavanipuram.jpg",
+      image: "/images/thumbs/thumb-3bhk.webp",
     },
     {
       label: "Kitchen",
       href: "/projects/bespoke-modular-kitchen-fluted-walnut-vijayawada",
-      image: "/images/modular-kitchen-fluted-walnut-vijayawada.jpg",
+      image: "/images/thumbs/thumb-kitchen.webp",
     },
     {
       label: "Restaurant",
       href: "/projects/chirala-aromas-botanical-restaurant-interior",
-      image: "/images/chirala-aromas-restaurant-interior.jpg",
+      image: "/images/thumbs/thumb-restaurant.webp",
     },
     {
       label: "Silk Retail",
       href: "/projects/mahalakshmi-kanchipuram-silks-showroom",
-      image: "/images/mahalakshmi-kanchipuram-silks-showroom.jpg",
+      image: "/images/thumbs/thumb-showroom.webp",
     },
     {
       label: "Duplex",
       href: "/projects/duplex-villa-double-height-staircase-kanuru",
-      image: "/images/duplex-villa-double-height-staircase-kanuru.jpg",
+      image: "/images/thumbs/thumb-duplex.webp",
     },
     {
       label: "Hospital",
       href: "/projects/tiruvuru-hospital-reception-biophilic-lounge",
-      image: "/images/tiruvuru-hospital-reception-lounge.jpg",
+      image: "/images/thumbs/thumb-hospital.webp",
     },
     {
       label: "Master Suite",
       href: "/projects/3bhk-master-suite-wardrobe-tadepalli",
-      image: "/images/3bhk-master-bedroom-wardrobe-tadepalli.jpg",
+      image: "/images/thumbs/thumb-master.webp",
+    },
+    {
+      label: "Pooja Room",
+      href: "/projects/carved-teak-pooja-mandapam-vijayawada",
+      image: "/images/thumbs/thumb-pooja.webp",
+    },
+    {
+      label: "Study Unit",
+      href: "/projects/minimalist-study-fluted-wardrobe-bhavanipuram",
+      image: "/images/thumbs/thumb-study.webp",
     },
     {
       label: "Resort Pool",
       href: "/projects/coastal-resort-pool-pavilion-chirala",
-      image: "/images/coastal-resort-pool-pavilion-chirala.jpg",
+      image: "/images/thumbs/thumb-resort.webp",
     },
   ],
   serviceAreas: [

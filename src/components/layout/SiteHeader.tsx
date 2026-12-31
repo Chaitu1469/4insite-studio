@@ -60,8 +60,8 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        {/* Desktop Editorial Navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-9 md:flex">
+        {/* Desktop & Tablet Editorial Navigation */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex lg:gap-9">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href || pathname?.startsWith(`${link.href}/`);
             return (

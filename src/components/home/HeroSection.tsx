@@ -38,7 +38,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-charcoal text-alabaster"
+      className="relative flex min-h-[92svh] w-full flex-col justify-end overflow-hidden bg-charcoal text-alabaster sm:min-h-[100svh] lg:min-h-[min(100svh,880px)] lg:max-h-[960px]"
     >
       {/* Full-bleed architectural hero image — eager LCP, gentle finite ambient settle (no button needed) */}
       <div
@@ -47,14 +47,13 @@ export function HeroSection() {
       >
         <div className="hero-light-settle relative h-full w-full">
           <Image
-            src="/images/hero-3bhk-living-vijayawada.jpg"
+            src="/images/hero-3bhk-living-vijayawada.webp"
             alt="Sunlit 3 BHK minimalist luxury apartment living room in Vijayawada designed by 4Insite Studio with fluted smoked teak wall and travertine coffee table"
             fill
             priority
             fetchPriority="high"
             sizes="100vw"
-            quality={90}
-            className="object-cover object-[74%_42%] sm:object-[68%_center]"
+            className="object-cover object-[74%_42%] sm:object-[68%_center] lg:object-center"
           />
         </div>
       </div>
@@ -69,8 +68,8 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-charcoal/70 via-charcoal/22 to-transparent sm:block"
       />
 
-      {/* Editorial Typography anchored cleanly above mobile floating dock */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-28 pt-36 sm:px-8 sm:pb-20 lg:px-14 lg:pb-24">
+      {/* Editorial Typography anchored cleanly above mobile floating dock & fitting short laptops cleanly */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-28 pt-28 sm:px-8 sm:pb-16 sm:pt-32 lg:px-14 lg:pb-16">
         <motion.p
           initial={{ opacity: 0.92, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -84,7 +83,7 @@ export function HeroSection() {
           initial={{ opacity: 0.94, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-4 max-w-[14ch] font-serif text-[clamp(2.9rem,12vw,5.8rem)] font-light leading-[0.95] tracking-[-0.025em] text-alabaster sm:mt-5 sm:max-w-[16ch] sm:leading-[0.98]"
+          className="mt-4 max-w-[14ch] font-serif text-[clamp(2.85rem,11.5vw,5.4rem)] font-light leading-[0.95] tracking-[-0.025em] text-alabaster sm:mt-5 sm:max-w-[16ch] lg:text-[clamp(3.6rem,5.4vw,5.3rem)] lg:leading-[0.98]"
         >
           Quiet interiors shaped for living.
         </motion.h1>
