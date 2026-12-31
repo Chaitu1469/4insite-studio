@@ -55,7 +55,7 @@ export function ProjectEstimator({ compact = false }: { compact?: boolean }) {
 
   const form = useForm<EstimateFormValues>({
     resolver: zodResolver(estimateSchema),
-    mode: "onTouched",
+    mode: "onBlur",
     defaultValues: {
       propertyType: "3bhk",
       sqft: 1750,
@@ -134,6 +134,9 @@ export function ProjectEstimator({ compact = false }: { compact?: boolean }) {
       }
     }
     const nextStep = Math.min(STEPS.length - 1, step + 1);
+    if (nextStep === STEPS.length - 1) {
+      form.clearErrors(["name", "phone"]);
+    }
     setStep(nextStep);
     setLiveStatus(`Step ${nextStep + 1} of ${STEPS.length}: ${STEPS[nextStep].label}`);
   };
@@ -145,6 +148,7 @@ export function ProjectEstimator({ compact = false }: { compact?: boolean }) {
   };
 
   const onSubmit = form.handleSubmit(async (values) => {
+    if (step !== STEPS.length - 1) return;
     setSubmitting(true);
     setSubmitError(null);
     try {
@@ -776,6 +780,7 @@ export function ProjectEstimator({ compact = false }: { compact?: boolean }) {
 
           {step < STEPS.length - 1 ? (
             <button
+              key="estimator-continue-btn"
               type="button"
               onClick={goNext}
               className="inline-flex min-h-[48px] items-center gap-2.5 bg-charcoal px-7 text-xs uppercase tracking-[0.14em] text-alabaster transition-colors hover:bg-bronze-deep"
@@ -785,6 +790,7 @@ export function ProjectEstimator({ compact = false }: { compact?: boolean }) {
             </button>
           ) : (
             <button
+              key="estimator-submit-btn"
               type="submit"
               disabled={submitting}
               className="inline-flex min-h-[48px] items-center gap-2.5 bg-charcoal px-7 text-xs uppercase tracking-[0.14em] text-alabaster transition-colors hover:bg-bronze-deep disabled:opacity-60"

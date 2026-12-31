@@ -65,11 +65,11 @@ export function HeroSection() {
       {/* Restrained architectural gradient scrim for high legibility without muddying photography */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/82 via-charcoal/28 to-charcoal/42"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/88 via-charcoal/32 to-charcoal/42"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-charcoal/70 via-charcoal/25 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-charcoal/74 via-charcoal/28 to-transparent"
       />
 
       {/* Ambient motion Pause/Play control (WCAG 2.2.2) */}
@@ -87,30 +87,30 @@ export function HeroSection() {
       </button>
 
       {/* Hero Editorial Typography */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-24 pt-36 sm:px-8 sm:pb-20 lg:px-14 lg:pb-24">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-28 pt-36 sm:px-8 sm:pb-20 lg:px-14 lg:pb-24">
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0.9, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-alabaster/82"
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="font-mono text-[10.5px] uppercase tracking-[0.26em] text-alabaster/90"
         >
           Vijayawada · Amaravati · Guntur · Chirala · Hyderabad
         </motion.p>
 
         <motion.h1
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0.92, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="mt-5 max-w-[16ch] font-serif text-[clamp(2.85rem,6.6vw,5.8rem)] font-light leading-[0.98] tracking-[-0.025em] text-alabaster"
         >
           Quiet interiors shaped for living.
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0.92, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 max-w-xl text-[15px] leading-relaxed text-alabaster/86 sm:text-base"
+          transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-6 max-w-xl text-[15px] leading-relaxed text-alabaster/92 sm:text-base"
         >
           We design and execute bespoke 3BHK homes, modular kitchens, retail showrooms,
           clinics, and hospitality spaces — pairing SV Architects structural discipline
@@ -118,9 +118,9 @@ export function HeroSection() {
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 1, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7"
         >
           <Link
@@ -132,7 +132,7 @@ export function HeroSection() {
           </Link>
           <Link
             href="/projects"
-            className="editorial-link w-fit py-2 text-[13px] tracking-[0.06em] text-alabaster/92 hover:text-alabaster"
+            className="editorial-link w-fit py-2 text-[13px] font-medium tracking-[0.06em] text-alabaster hover:text-alabaster/85"
           >
             <span>Explore Selected Works</span>
             <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />

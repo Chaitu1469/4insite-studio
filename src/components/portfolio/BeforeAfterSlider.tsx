@@ -3,7 +3,6 @@
 import { useState } from "react";
 import {
   ReactCompareSlider,
-  ReactCompareSliderHandle,
   ReactCompareSliderImage,
 } from "react-compare-slider";
 import { MoveHorizontal } from "lucide-react";
@@ -72,24 +71,13 @@ export function BeforeAfterSlider({ items }: BeforeAfterSliderProps) {
               />
             }
             handle={
-              <ReactCompareSliderHandle
-                buttonStyle={{
-                  backdropFilter: "blur(6px)",
-                  background: "rgba(246, 244, 239, 0.94)",
-                  border: "1px solid rgba(28, 27, 25, 0.35)",
-                  color: "#1C1B19",
-                  width: 48,
-                  height: 48,
-                  boxShadow: "0 6px 24px rgba(28,27,25,0.18)",
-                }}
-                linesStyle={{
-                  width: 1.5,
-                  background: "rgba(246, 244, 239, 0.92)",
-                  boxShadow: "0 0 8px rgba(28,27,25,0.22)",
-                }}
-              >
-                <MoveHorizontal className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
-              </ReactCompareSliderHandle>
+              <div className="flex h-full flex-col items-center justify-center">
+                <div className="w-[1.5px] flex-1 bg-alabaster/90 shadow-[0_0_8px_rgba(28,27,25,0.3)]" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-charcoal/40 bg-alabaster text-charcoal shadow-[0_6px_24px_rgba(28,27,25,0.22)]">
+                  <MoveHorizontal className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                </div>
+                <div className="w-[1.5px] flex-1 bg-alabaster/90 shadow-[0_0_8px_rgba(28,27,25,0.3)]" />
+              </div>
             }
             style={{ width: "100%", height: "100%" }}
             aria-label={`Drag to compare ${current.beforeLabel} and ${current.afterLabel}`}
@@ -97,10 +85,10 @@ export function BeforeAfterSlider({ items }: BeforeAfterSliderProps) {
         </div>
 
         {/* Minimalist corner state labels */}
-        <div className="pointer-events-none absolute left-4 top-4 bg-alabaster/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-charcoal backdrop-blur-sm">
+        <div className="pointer-events-none absolute left-4 top-4 z-20 border border-charcoal/15 bg-alabaster/95 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-charcoal shadow-sm backdrop-blur-sm">
           {current.beforeLabel}
         </div>
-        <div className="pointer-events-none absolute right-4 top-4 bg-charcoal/88 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-alabaster backdrop-blur-sm">
+        <div className="pointer-events-none absolute right-4 top-4 z-20 border border-alabaster/20 bg-charcoal/92 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-alabaster shadow-sm backdrop-blur-sm">
           {current.afterLabel}
         </div>
       </div>

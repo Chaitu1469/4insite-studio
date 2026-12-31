@@ -93,7 +93,7 @@ export default function RootLayout({
           <SiteFooter />
           <MobileThumbBar />
         </SmoothScrollProvider>
-        <Analytics />
+        {process.env.VERCEL === "1" ? <Analytics /> : null}
       </body>
     </html>
   );
