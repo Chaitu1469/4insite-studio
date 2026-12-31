@@ -45,7 +45,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       { label: "Carpet Area", value: "1,840 sq ft" },
       { label: "Execution", value: "14 Weeks" },
       { label: "Scope", value: "Turnkey 3BHK" },
-      { label: "Warranty", value: "10 Yr Hardware" },
+      { label: "Materiality", value: "Teak & Stone" },
     ],
     comparePair: {
       beforeSrc: "/images/draft-3bhk-living-dining-bhavanipuram.jpg",
@@ -600,7 +600,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     shortTitle: "Fluted Walnut Kitchen",
     seoTitle: "Modular Kitchen Interior Design in Vijayawada | Fluted Walnut & Quartz | 4Insite Studio",
     seoDescription:
-      "Bespoke 280 sq ft U-shaped modular kitchen in Benz Circle, Vijayawada featuring HDHMR matte greige shutters, fluted smoked walnut tall pantry, honed quartz, and 10-year hardware warranty.",
+      "Bespoke 280 sq ft U-shaped modular kitchen in Benz Circle, Vijayawada featuring HDHMR matte greige shutters, fluted smoked walnut tall pantry, honed quartz, and brass pull profiles.",
     category: "modular-kitchens",
     categoryLabel: "Modular Kitchens",
     location: "Vijayawada",
@@ -622,12 +622,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Maximizing tall pantry capacity within a compact 14 ft × 20 ft footprint",
     ],
     outcome:
-      "Full-height fluted smoked walnut hides refrigeration and pull-out larder towers while matte greige lower shutters wrap seamlessly into a honed quartz breakfast counter backed by a 10-year hardware warranty.",
+      "Full-height fluted smoked walnut hides refrigeration and pull-out larder towers while matte greige lower shutters wrap seamlessly into a honed quartz breakfast counter engineered for coastal Andhra humidity.",
     metrics: [
       { label: "Kitchen Area", value: "280 sq ft" },
       { label: "Timeline", value: "6 Weeks" },
       { label: "Core Material", value: "BWR + HDHMR" },
-      { label: "Hardware", value: "10 Yr Warranty" },
+      { label: "Finish", value: "Matte Quartz" },
     ],
     comparePair: {
       beforeSrc: "/images/draft-modular-kitchen-fluted-walnut-vijayawada.jpg",

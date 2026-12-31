@@ -168,13 +168,13 @@ export default async function ProjectDetailPage({
                 <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
                 Discuss a Similar Space
               </a>
-              <Link
-                href="/estimate"
+              <a
+                href={`tel:${SITE_CONFIG.phonePrimary}`}
                 className="inline-flex min-h-[48px] items-center gap-2 border border-charcoal/30 px-6 text-xs uppercase tracking-[0.14em] text-charcoal transition-colors hover:border-charcoal"
               >
-                Estimate This Scale
+                Call Architects
                 <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              </a>
             </div>
           </div>
         </section>

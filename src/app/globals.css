@@ -91,25 +91,30 @@
   }
 }
 
-/* Subtle architectural Ken Burns drift on hero frame (paused when toggled or reduced motion) */
+/* Subtle single ambient settle on hero frame (no infinite loop, no pause button needed) */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-light-drift {
-    animation: heroLightDrift 22s ease-in-out infinite alternate;
+  .hero-light-settle {
+    animation: heroLightSettle 10s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
     will-change: transform;
-  }
-
-  .hero-light-drift[data-paused="true"] {
-    animation-play-state: paused;
   }
 }
 
-@keyframes heroLightDrift {
+@keyframes heroLightSettle {
   0% {
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: scale(1.06);
   }
   100% {
-    transform: scale(1.055) translate3d(-1.2%, -0.8%, 0);
+    transform: scale(1);
   }
+}
+
+/* Hide scrollbars cleanly on horizontal mobile editorial carousels */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Fine architectural hairline divider */

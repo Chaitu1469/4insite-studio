@@ -1,32 +1,23 @@
 import { NextResponse } from "next/server";
-import { calculateEstimate, estimateSchema } from "@/lib/estimator";
+import { consultationSchema } from "@/lib/consultation";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const parsed = estimateSchema.safeParse(body);
+    const parsed = consultationSchema.safeParse(body);
 
     if (!parsed.success) {
       return NextResponse.json(
         {
           ok: false,
-          error: "Please double-check the required details and try again.",
+          error: "Please double-check your name and phone number.",
           issues: parsed.error.flatten().fieldErrors,
         },
         { status: 400 }
       );
     }
 
-    const data = parsed.data;
-    const estimate = calculateEstimate(
-      data.propertyType,
-      data.sqft,
-      data.finishTier,
-      data.addons
-    );
     const referenceId = `4IS-${String(Date.now()).slice(-5)}`;
-
-    // Forward lead payload to optional configured CRM / Resend / Make webhook
     const webhookUrl = process.env.ESTIMATE_WEBHOOK_URL;
     if (webhookUrl) {
       try {
@@ -36,20 +27,15 @@ export async function POST(request: Request) {
           body: JSON.stringify({
             referenceId,
             submittedAt: new Date().toISOString(),
-            ...data,
-            estimate,
+            ...parsed.data,
           }),
         });
       } catch {
-        // Non-blocking: user still receives WhatsApp dossier fallback
+        // Non-blocking: WhatsApp handoff remains available
       }
     }
 
-    return NextResponse.json({
-      ok: true,
-      referenceId,
-      estimate,
-    });
+    return NextResponse.json({ ok: true, referenceId });
   } catch {
     return NextResponse.json(
       { ok: false, error: "Invalid request payload." },

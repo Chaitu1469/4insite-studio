@@ -35,8 +35,50 @@ export const SITE_CONFIG = {
   stats: [
     { value: "50+", label: "Homes Transformed" },
     { value: "3BHK", label: "Specialist Studio" },
+    { value: "91+", label: "Site Chronicles" },
     { value: "5.0", label: "Local Directory Rating" },
-    { value: "10 Yr", label: "Modular Hardware Warranty" },
+  ],
+  highlights: [
+    {
+      label: "3BHK Living",
+      href: "/projects/3bhk-minimalist-apartment-interior-bhavanipuram",
+      image: "/images/3bhk-minimalist-living-dining-bhavanipuram.jpg",
+    },
+    {
+      label: "Kitchen",
+      href: "/projects/bespoke-modular-kitchen-fluted-walnut-vijayawada",
+      image: "/images/modular-kitchen-fluted-walnut-vijayawada.jpg",
+    },
+    {
+      label: "Restaurant",
+      href: "/projects/chirala-aromas-botanical-restaurant-interior",
+      image: "/images/chirala-aromas-restaurant-interior.jpg",
+    },
+    {
+      label: "Silk Retail",
+      href: "/projects/mahalakshmi-kanchipuram-silks-showroom",
+      image: "/images/mahalakshmi-kanchipuram-silks-showroom.jpg",
+    },
+    {
+      label: "Duplex",
+      href: "/projects/duplex-villa-double-height-staircase-kanuru",
+      image: "/images/duplex-villa-double-height-staircase-kanuru.jpg",
+    },
+    {
+      label: "Hospital",
+      href: "/projects/tiruvuru-hospital-reception-biophilic-lounge",
+      image: "/images/tiruvuru-hospital-reception-lounge.jpg",
+    },
+    {
+      label: "Master Suite",
+      href: "/projects/3bhk-master-suite-wardrobe-tadepalli",
+      image: "/images/3bhk-master-bedroom-wardrobe-tadepalli.jpg",
+    },
+    {
+      label: "Resort Pool",
+      href: "/projects/coastal-resort-pool-pavilion-chirala",
+      image: "/images/coastal-resort-pool-pavilion-chirala.jpg",
+    },
   ],
   serviceAreas: [
     { name: "Vijayawada", detail: "Bhavanipuram, Islampet, Benz Circle, Kanuru, Poranki, Gunadala" },
@@ -46,33 +88,28 @@ export const SITE_CONFIG = {
     { name: "Eluru & Tiruvuru", detail: "Healthcare clinics, diagnostic lounges & turnkey residences" },
     { name: "Hyderabad", detail: "Selected 3BHK consultations & turnkey architectural fit-outs" },
   ],
-  warranties: [
+  craftPillars: [
     {
-      title: "10-Year Modular Fitting Warranty",
-      coverage: "Hinges, tandem boxes, soft-close channels & lift-up mechanisms",
-      spec: "Covered per manufacturer certification (Hettich / Häfele / Ebco equivalent) when maintained under normal dry interior use.",
+      title: "3D Before Fabrication",
+      detail: "Walk through every room, lighting mood, and cabinetry elevation in 3D before a single sheet is cut on site.",
     },
     {
-      title: "7-Year Core Carcass Guarantee",
-      coverage: "BWR / marine-grade plywood & HDHMR moisture-resistant shutters",
-      spec: "Factory edge-banded panels engineered for coastal Andhra humidity and daily kitchen use, guarding against warping or delamination.",
+      title: "Coastal-Grade Materials",
+      detail: "Moisture-resilient BWR/HDHMR carcasses, kiln-seasoned timber veneers, and honed stone chosen for Andhra humidity.",
     },
     {
-      title: "30-Day Post-Handover Snag-List Care",
-      coverage: "Dedicated walkthrough, alignment tuning, silicone touch-ups & lighting checks",
-      spec: "Every client receives a signed handover dossier and priority zero-cost rectification window during the first 30 days of living in the space.",
+      title: "Weekly Site Chronicles",
+      detail: "Transparent photo and video updates direct from our SV Architects supervisors on WhatsApp every single week.",
     },
     {
-      title: "1-Year Craftsmanship & Finish Support",
-      coverage: "Laminate bonding, veneer polish settling, electrical fixture fitting & minor settling adjustments",
-      spec: "Scheduled seasonal check-in call for Vijayawada, Guntur & Amaravati handovers so timber and limewash age gracefully.",
+      title: "Calm Turnkey Handover",
+      detail: "Single point of accountability across civil tweaks, electrical, lighting, carpentry, deep cleaning, and styling.",
     },
   ],
 } as const;
 
 export const NAV_LINKS = [
   { href: "/projects", label: "Projects" },
-  { href: "/process", label: "Craft & Warranty" },
-  { href: "/estimate", label: "Estimator" },
+  { href: "/process", label: "Studio & Process" },
   { href: "/contact", label: "Contact" },
 ] as const;

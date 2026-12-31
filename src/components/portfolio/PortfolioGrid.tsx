@@ -12,8 +12,8 @@ import { cn, formatSqFt } from "@/lib/utils";
 
 interface PortfolioGridProps {
   projects: ProjectCaseStudy[];
-  showAllHeading?: boolean;
   limit?: number;
+  mobileCarousel?: boolean;
 }
 
 const ASYMMETRIC_CLASSES = [
@@ -28,13 +28,17 @@ const ASYMMETRIC_CLASSES = [
 ];
 
 const ASPECT_CLASSES: Record<ProjectCaseStudy["gridSpan"], string> = {
-  wide: "aspect-[16/10]",
-  portrait: "aspect-[3/4]",
+  wide: "aspect-[4/3] md:aspect-[16/10]",
+  portrait: "aspect-[4/5] md:aspect-[3/4]",
   tall: "aspect-[4/5]",
   standard: "aspect-[4/3]",
 };
 
-export function PortfolioGrid({ projects, limit }: PortfolioGridProps) {
+export function PortfolioGrid({
+  projects,
+  limit,
+  mobileCarousel = false,
+}: PortfolioGridProps) {
   const [activeTab, setActiveTab] = useState<ProjectCategory | "all">("all");
 
   const filtered =
@@ -50,10 +54,10 @@ export function PortfolioGrid({ projects, limit }: PortfolioGridProps) {
       onValueChange={(v) => setActiveTab(v as ProjectCategory | "all")}
     >
       {/* Editorial minimalist category filter */}
-      <div className="mb-12 overflow-x-auto border-b border-hairline pb-px lg:mb-16">
+      <div className="no-scrollbar mb-8 overflow-x-auto border-b border-hairline pb-px sm:mb-12 lg:mb-16">
         <Tabs.List
           aria-label="Filter projects by category"
-          className="flex min-w-max items-center gap-7 sm:gap-10"
+          className="flex min-w-max items-center gap-6 sm:gap-10"
         >
           {PROJECT_CATEGORIES.map((cat) => {
             const count =
@@ -66,8 +70,8 @@ export function PortfolioGrid({ projects, limit }: PortfolioGridProps) {
                 key={cat.id}
                 value={cat.id}
                 className={cn(
-                  "relative pb-4 text-[13px] tracking-[0.04em] transition-colors focus-visible:outline-offset-0",
-                  active ? "text-charcoal font-medium" : "text-muted hover:text-charcoal"
+                  "relative pb-3.5 text-[12.5px] tracking-[0.04em] transition-colors focus-visible:outline-offset-0 sm:pb-4 sm:text-[13px]",
+                  active ? "font-medium text-charcoal" : "text-muted hover:text-charcoal"
                 )}
               >
                 <span>{cat.label}</span>
@@ -85,8 +89,14 @@ export function PortfolioGrid({ projects, limit }: PortfolioGridProps) {
         </Tabs.List>
       </div>
 
-      {/* Staggered asymmetric editorial gallery */}
-      <div className="grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-20">
+      {/* Mobile Peek-Carousel Filmstrip (Homepage only) + Desktop Staggered Asymmetric Grid */}
+      <div
+        className={cn(
+          mobileCarousel
+            ? "no-scrollbar -mx-5 flex gap-5 overflow-x-auto px-5 pb-4 snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-16 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-20"
+            : "grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-16 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-20"
+        )}
+      >
         <AnimatePresence mode="popLayout">
           {filtered.map((project, index) => {
             const colClass =
@@ -100,38 +110,58 @@ export function PortfolioGrid({ projects, limit }: PortfolioGridProps) {
               <motion.article
                 key={project.slug}
                 layout
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{
-                  duration: 0.55,
-                  delay: Math.min(index * 0.05, 0.25),
+                  duration: 0.5,
+                  delay: Math.min(index * 0.04, 0.2),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={cn("group flex flex-col", colClass)}
+                className={cn(
+                  "group flex flex-col",
+                  mobileCarousel && "w-[82vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none",
+                  colClass
+                )}
               >
                 <Link
                   href={`/projects/${project.slug}`}
                   className="block overflow-hidden bg-stone focus-visible:outline-offset-4"
                 >
-                  <div className={cn("relative w-full overflow-hidden", ASPECT_CLASSES[project.gridSpan])}>
-                    <Image
-                      src={project.heroImage}
-                      alt={project.heroAlt}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 60vw"
-                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
-                    />
+                  <div
+                    className={cn(
+                      "relative w-full overflow-hidden",
+                      mobileCarousel
+                        ? "aspect-[4/5] md:aspect-auto"
+                        : "",
+                      !mobileCarousel && ASPECT_CLASSES[project.gridSpan]
+                    )}
+                  >
+                    <div
+                      className={cn(
+                        mobileCarousel ? "absolute inset-0 md:relative md:w-full" : "contents",
+                        mobileCarousel && ASPECT_CLASSES[project.gridSpan]
+                      )}
+                    >
+                      <Image
+                        src={project.heroImage}
+                        alt={project.heroAlt}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 768px) 84vw, (max-width: 1200px) 50vw, 60vw"
+                        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+                      />
+                    </div>
                   </div>
                 </Link>
 
-                <div className="mt-5 flex items-start justify-between gap-4 border-t border-hairline pt-4">
+                <div className="mt-4 flex items-start justify-between gap-3 border-t border-hairline pt-3.5 sm:mt-5 sm:gap-4 sm:pt-4">
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-                      {String(index + 1).padStart(2, "0")} · {project.categoryLabel} · {project.location}
+                    <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted sm:text-[10px] sm:tracking-[0.2em]">
+                      {String(index + 1).padStart(2, "0")} · {project.location} ·{" "}
+                      {formatSqFt(project.floorAreaSqFt)}
                     </p>
-                    <h3 className="mt-2 font-serif text-[1.65rem] font-normal leading-[1.15] tracking-[-0.015em] text-charcoal sm:text-[1.85rem]">
+                    <h3 className="mt-1.5 font-serif text-[1.5rem] font-normal leading-[1.15] tracking-[-0.015em] text-charcoal sm:mt-2 sm:text-[1.85rem]">
                       <Link
                         href={`/projects/${project.slug}`}
                         className="transition-colors hover:text-bronze-deep"
@@ -139,9 +169,8 @@ export function PortfolioGrid({ projects, limit }: PortfolioGridProps) {
                         {project.shortTitle}
                       </Link>
                     </h3>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-graphite">
-                      {formatSqFt(project.floorAreaSqFt)} · {project.neighborhood} ·{" "}
-                      {project.durationWeeks} weeks
+                    <p className="mt-1 text-[13px] leading-relaxed text-graphite sm:text-[13.5px]">
+                      {project.categoryLabel} · {project.neighborhood}
                     </p>
                   </div>
                   <Link
@@ -157,6 +186,12 @@ export function PortfolioGrid({ projects, limit }: PortfolioGridProps) {
           })}
         </AnimatePresence>
       </div>
+
+      {mobileCarousel && filtered.length > 1 ? (
+        <p className="mt-3 font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted md:hidden">
+          Swipe to browse {filtered.length} works →
+        </p>
+      ) : null}
     </Tabs.Root>
   );
 }

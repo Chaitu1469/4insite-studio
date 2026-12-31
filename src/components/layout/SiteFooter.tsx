@@ -6,7 +6,7 @@ import { buildWhatsAppUrl } from "@/lib/utils";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-hairline bg-stone text-charcoal pb-24 md:pb-0">
+    <footer className="border-t border-hairline bg-stone text-charcoal pb-28 md:pb-0">
       <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-14 lg:py-24">
         <div className="grid gap-14 lg:grid-cols-12">
           {/* Studio Identity */}
@@ -68,12 +68,12 @@ export function SiteFooter() {
                 </li>
                 <li>
                   <Link href="/process" className="hover:text-charcoal transition-colors">
-                    Craft & Warranties
+                    Studio & Process
                   </Link>
                 </li>
                 <li>
-                  <Link href="/estimate" className="hover:text-charcoal transition-colors">
-                    Project Estimator
+                  <Link href="/contact#consult" className="hover:text-charcoal transition-colors">
+                    Book Consultation
                   </Link>
                 </li>
                 <li>

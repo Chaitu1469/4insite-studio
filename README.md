@@ -4,13 +4,14 @@ Official editorial website for **4Insite Studio (by SV Architects)** — Bhavani
 
 ## Features
 - **Quiet Architectural Gallery Aesthetic**: Warm alabaster (`#F6F4EF`), stone (`#EDE9E1`), charcoal (`#1C1B19`), and antique bronze (`#8B6F4E`) paired with `Cormorant Garamond`, `DM Sans`, and `JetBrains Mono`.
-- **Full-Bleed Hero with Ambient Light Drift**: LCP-optimized (`fetchPriority="high"`), GSAP scroll-depth parallax, and WCAG 2.2.2 Pause/Play motion toggle.
-- **Curated Asymmetric Portfolio Grids**: Filterable by Residential, Modular Kitchens, Commercial & Retail, and Hospitality with staggered editorial plates.
-- **Interactive Before & After Sliders**: Powered by `react-compare-slider` comparing spatial drafting linework against executed interiors (supports real Sanity bare-shell site uploads).
+- **Full-Bleed Architectural Hero**: LCP-optimized (`fetchPriority="high"`), gentle single ambient settle, GSAP scroll parallax, and mobile-first sunlit room framing.
+- **Instagram Highlights Story Rail**: Swipeable circular project highlights mirroring `@4insite_studio`'s real categories.
+- **Curated Portfolio Grids**: Horizontal peek-carousel filmstrip on mobile, staggered asymmetric editorial grid on desktop, filterable by Residential, Modular Kitchens, Commercial & Retail, and Hospitality.
+- **Touch-Ready Execution Proof Slider**: Custom pointer/touch-capture Before & After comparison (`clip-path`, `touch-action: none`) with instant `Executed` / `50 / 50` / `Draft` presets and a tactile one-thumb scrubber bar.
 - **Interactive 2D Floor Plans**: Clickable numbered hotspot pins linking straight to each room's executed photograph and spatial rationale.
 - **Flat-Lay Material Boards**: Daylight material sample boards paired with finish & application swatches inside every case study.
-- **Frictionless 4-Step Project Estimator**: Powered by `react-hook-form` + `zod` with live ₹ Lakhs calculation, optional floor plan upload, server-side `/api/estimate` route, and pre-filled WhatsApp handoff dossier.
-- **Mobile-First One-Thumb Contact Bar**: Sticky bottom `Call` | `WhatsApp` | `Estimate` bar for Instagram traffic, plus Radix UI accessible navigation drawer and lightbox gallery.
+- **Direct Consultation Flow**: Zero upfront pricing friction — direct Call, WhatsApp, and a clean floor-plan consultation request form (`/contact#consult` + `/api/consult`) that prepares a pre-filled WhatsApp brief.
+- **Floating Mobile Pill Dock**: Sleek dark-charcoal bottom dock (`Call` | `WhatsApp` | `Consult`) sized for effortless one-thumb browsing from Instagram links.
 - **Local SEO & Structured Data**: `LocalBusiness` / `HomeAndConstructionBusiness`, `CreativeWork`, `BreadcrumbList`, and `FAQPage` JSON-LD schemas, dynamic `sitemap.xml`, `robots.txt`, and `opengraph-image`.
 - **Sanity CMS Integration**: Full embedded Studio at `/studio` with `project`, `review`, and `siteSettings` schemas. Runs seamlessly on the built-in editorial dataset until Sanity env vars are configured.
 

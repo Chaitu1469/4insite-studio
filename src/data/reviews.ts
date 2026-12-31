@@ -48,7 +48,7 @@ export const PROCESS_STAGES: ProcessStage[] = [
     deliverables: [
       "Measured 2D furniture & electrical zoning plan",
       "Photorealistic 3D views of living, kitchen & bedrooms",
-      "Preliminary transparent cost breakdown (BOQ)",
+      "Clear room-by-room scope walkthrough in person or on call",
     ],
   },
   {
@@ -56,11 +56,11 @@ export const PROCESS_STAGES: ProcessStage[] = [
     title: "Material Board & Specification",
     duration: "Week 3",
     summary:
-      "Touch actual veneers, limewash plaster cards, stone slabs, hardware channels, and upholstery weaves side by side under daylight before a single sheet is cut.",
+      "Touch actual veneers, limewash plaster cards, stone slabs, hardware channels, and upholstery weaves side by side under daylight before fabrication starts.",
     deliverables: [
       "Signed physical flat-lay material board",
-      "Brand-specified hardware & BWR/HDHMR plywood schedule",
-      "Locked milestone payment & handover calendar",
+      "Brand-specified fittings & moisture-safe panel schedule",
+      "Tailored execution calendar aligned to your move-in month",
     ],
   },
   {
@@ -77,37 +77,37 @@ export const PROCESS_STAGES: ProcessStage[] = [
   },
   {
     step: "04",
-    title: "Deep Clean, Handover & 30-Day Care",
-    duration: "Handover + 30 Days",
+    title: "Deep Clean & Thoughtful Handover",
+    duration: "Completion Week",
     summary:
-      "Before handing over the keys, we walk every drawer, shutter reveal, and dimmer switch with you—followed by a complimentary 30-day snag-list rectification visit.",
+      "Before handing over the keys, our team walks every drawer, shutter reveal, lighting scene, and room finish alongside you for a calm, move-in-ready reveal.",
     deliverables: [
-      "Signed handover dossier & appliance/hardware warranty cards",
-      "30-day zero-cost snag-list alignment & touch-up visit",
-      "Direct WhatsApp service desk for future care",
+      "Complete room-by-room walkthrough & hardware check",
+      "Deep site cleaning prior to furniture move-in",
+      "Direct WhatsApp desk for future additions or care",
     ],
   },
 ];
 
 export const PROCESS_FAQS = [
   {
-    q: "How much does a 3BHK interior design cost in Vijayawada?",
-    a: "Depending on finish tier and floor area, turnkey 3BHK interiors typically range from ₹11L–₹16L for calm laminate essentials, ₹16L–₹24L for signature fluted veneer, quartz, and HDHMR modular systems, and ₹25L+ for bespoke architectural stone, limewash plaster, and custom solid teak joinery. Use our Project Estimator for an instant indicative range.",
+    q: "How do we start a conversation about our home or commercial space?",
+    a: "Simply call us on +91 72880 91209, send your floor plan or site photos on WhatsApp, or submit a brief request on our Contact page. We review your space personally and recommend a tailored 3D consultation tailored to your needs.",
   },
   {
-    q: "What warranty covers modular kitchens and wardrobes?",
-    a: "Functional modular hardware (soft-close hinges, tandem drawers, lift-ups) carries up to a 10-year manufacturer-backed warranty (Hettich / Häfele / Ebco equivalent). BWR marine-grade plywood and HDHMR carcass boxes carry a 7-year delamination and moisture-resistance guarantee under normal dry residential use.",
+    q: "Why do you tailor quotes after a floor plan review rather than showing online prices?",
+    a: "No two homes share the same ceiling heights, timber preferences, kitchen hardware, or site conditions. Discussing your layout and material board first ensures you receive a fair, accurate scope shaped around what actually matters to you—without inflated online guesswork.",
   },
   {
     q: "Do you take projects outside Vijayawada?",
     a: "Yes. Beyond Bhavanipuram, Islampet, Benz Circle, Kanuru, and Poranki, our studio regularly executes sites across Amaravati, Tadepalli, Mangalagiri, Guntur, Eluru, Chirala, Bapatla, Tiruvuru, and selected residences in Hyderabad.",
   },
   {
-    q: "How does your 30-day post-handover snag-list policy work?",
-    a: "Within the first 30 days of moving in, simply send a quick list or WhatsApp photo of any shutter alignment, silicone joint, hinge tension, or lighting adjustment. Our carpentry and finishing crew resolves it at zero labour cost within a scheduled visit window.",
+    q: "Can we begin with 3D design consultation before finalizing execution?",
+    a: "Absolutely. Many homeowners book our 3D Design Consultation first to lock floor plans, electrical points, and tactile materials with complete clarity before committing to turnkey site execution.",
   },
   {
-    q: "Can we start with 3D design consultation before finalizing execution?",
-    a: "Absolutely. Many homeowners book our 3D Design Consultation first to lock floor plans, electrical points, and material budgets with complete clarity before committing to full turnkey execution.",
+    q: "How long does a typical 3BHK interior execution take?",
+    a: "Once designs and materials are signed off, turnkey 3BHK apartments typically take 10 to 14 weeks depending on custom veneer work, stone detailing, and false ceiling complexity. We share a clear week-by-week schedule prior to mobilizing on site.",
   },
 ];

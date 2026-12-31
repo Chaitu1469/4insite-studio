@@ -8,7 +8,7 @@ interface FaqItem {
   a: string;
 }
 
-export function WarrantyAccordion({ items }: { items: FaqItem[] }) {
+export function ProcessAccordion({ items }: { items: FaqItem[] }) {
   return (
     <Accordion.Root
       type="single"
@@ -19,7 +19,7 @@ export function WarrantyAccordion({ items }: { items: FaqItem[] }) {
       {items.map((item, idx) => (
         <Accordion.Item key={item.q} value={`faq-${idx}`} className="group">
           <Accordion.Header>
-            <Accordion.Trigger className="flex w-full items-center justify-between gap-6 py-6 text-left font-serif text-[1.4rem] font-normal leading-snug text-charcoal transition-colors hover:text-bronze-deep sm:text-[1.6rem]">
+            <Accordion.Trigger className="flex w-full items-center justify-between gap-6 py-6 text-left font-serif text-[1.35rem] font-normal leading-snug text-charcoal transition-colors hover:text-bronze-deep sm:text-[1.6rem]">
               <span>{item.q}</span>
               <Plus
                 className="h-5 w-5 shrink-0 text-muted transition-transform duration-300 group-data-[state=open]:rotate-45 group-data-[state=open]:text-charcoal"
@@ -28,7 +28,7 @@ export function WarrantyAccordion({ items }: { items: FaqItem[] }) {
               />
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content className="overflow-hidden pb-6 pr-8 text-[15px] leading-relaxed text-graphite">
+          <Accordion.Content className="overflow-hidden pb-6 pr-4 text-[14.5px] leading-relaxed text-graphite sm:pr-8 sm:text-[15px]">
             {item.a}
           </Accordion.Content>
         </Accordion.Item>

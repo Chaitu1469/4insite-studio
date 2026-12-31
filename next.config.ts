@@ -24,6 +24,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/estimate",
+        destination: "/contact#consult",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
