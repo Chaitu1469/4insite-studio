@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-alabaster: #f6f4ef;
+  --color-stone: #ede9e1;
+  --color-paper: #faf8f4;
+  --color-charcoal: #1c1b19;
+  --color-graphite: #45413b;
+  --color-muted: #686259;
+  --color-bronze: #8b6f4e;
+  --color-bronze-deep: #6d5437;
+  --color-sage: #4a594a;
+  --color-hairline: rgba(28, 27, 25, 0.12);
+
+  --font-serif: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans Variable", "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-alabaster);
+    color: var(--color-charcoal);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background-color: var(--color-alabaster);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #1c1b19;
+    color: #f6f4ef;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #8b6f4e;
+    outline-offset: 3px;
+  }
+
+  /* Accessible scroll containment inside modal dialogs without locking <body> */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  /* Defer premature invalid visuals until user has interacted */
+  :is(input, select, textarea):user-invalid {
+    border-color: #9e3a2d;
+  }
+}
+
+/* Native smooth cross-document fade transitions (progressive enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: galleryFadeOut 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: galleryFadeIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes galleryFadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes galleryFadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Subtle architectural Ken Burns drift on hero frame (paused when toggled or reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-light-drift {
+    animation: heroLightDrift 22s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .hero-light-drift[data-paused="true"] {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes heroLightDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.055) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+/* Fine architectural hairline divider */
+.arch-rule {
+  border-color: rgba(28, 27, 25, 0.12);
+}
+
+/* Editorial button underline glide */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.32);
+  transform-origin: left center;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.65;
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Range slider minimalist bronze styling */
+input[type="range"].arch-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(28, 27, 25, 0.2);
+  outline: none;
+}
+
+input[type="range"].arch-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1c1b19;
+  border: 2px solid #f6f4ef;
+  box-shadow: 0 0 0 1px rgba(28, 27, 25, 0.3);
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+
+input[type="range"].arch-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].arch-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #1c1b19;
+  border: 2px solid #f6f4ef;
+  box-shadow: 0 0 0 1px rgba(28, 27, 25, 0.3);
+  cursor: pointer;
+}
+
+/* Accessible visually hidden helper */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Content visibility hint for heavy below-the-fold sections */
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 720px;
+}
+
+/* Respect safe area on mobile thumb bar */
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
