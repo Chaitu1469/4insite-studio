@@ -28,16 +28,16 @@ const ASYMMETRIC_CLASSES = [
 ];
 
 const DESKTOP_ASPECT_CLASSES: Record<ProjectCaseStudy["gridSpan"], string> = {
-  wide: "md:aspect-[16/10]",
-  portrait: "md:aspect-[3/4]",
-  tall: "md:aspect-[4/5]",
+  wide: "md:aspect-[4/3] lg:aspect-[16/10]",
+  portrait: "md:aspect-[4/3] lg:aspect-[3/4]",
+  tall: "md:aspect-[4/3] lg:aspect-[4/5]",
   standard: "md:aspect-[4/3]",
 };
 
 const ALL_ASPECT_CLASSES: Record<ProjectCaseStudy["gridSpan"], string> = {
-  wide: "aspect-[4/3] md:aspect-[16/10]",
-  portrait: "aspect-[4/5] md:aspect-[3/4]",
-  tall: "aspect-[4/5]",
+  wide: "aspect-[4/3] md:aspect-[4/3] lg:aspect-[16/10]",
+  portrait: "aspect-[4/5] md:aspect-[4/3] lg:aspect-[3/4]",
+  tall: "aspect-[4/5] md:aspect-[4/3] lg:aspect-[4/5]",
   standard: "aspect-[4/3]",
 };
 

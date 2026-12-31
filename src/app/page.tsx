@@ -220,10 +220,14 @@ export default async function HomePage() {
           </div>
 
           <div className="no-scrollbar -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 lg:gap-8">
-            {reviews.map((review) => (
+            {reviews.map((review, idx) => (
               <blockquote
                 key={review.id}
-                className="flex w-[84vw] max-w-[360px] shrink-0 snap-start flex-col justify-between border border-hairline bg-alabaster p-6 md:w-auto md:max-w-none md:p-7"
+                className={
+                  idx === 2
+                    ? "flex w-[84vw] max-w-[360px] shrink-0 snap-start flex-col justify-between border border-hairline bg-alabaster p-6 md:col-span-2 md:w-auto md:max-w-none md:p-7 lg:col-span-1"
+                    : "flex w-[84vw] max-w-[360px] shrink-0 snap-start flex-col justify-between border border-hairline bg-alabaster p-6 md:w-auto md:max-w-none md:p-7"
+                }
               >
                 <p className="font-serif text-[1.28rem] font-light leading-[1.45] text-charcoal sm:text-[1.35rem]">
                   “{review.quote}”
